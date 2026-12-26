@@ -1,0 +1,23 @@
+{
+  "arm": "tables",
+  "id": "q16",
+  "run": 2,
+  "question": "How many goals did Argentina forwards score in the tournament, and in how many matches did at least one Argentina forward play?",
+  "truth": "12 goals / 8 matches",
+  "sql": [
+    "SELECT SUM(pm.goals) AS total_goals,\n       COUNT(DISTINCT pm.match_id) AS matches_with_forward\nFROM `gb-poc-373711`.`fifa_world_cup_2026`.`player_matches` AS pm\nWHERE LOWER(pm.team) = 'argentina'\n  AND LOWER(pm.position) = 'fw'"
+  ],
+  "data": [
+    [
+      {
+        "matches_with_forward": 8.0,
+        "total_goals": 12.0
+      }
+    ]
+  ],
+  "answer": [
+    "Argentina forwards scored **12 goals** in the tournament, and at least one Argentina forward played in **8 matches**."
+  ],
+  "errors": [],
+  "seconds": 7.5
+}

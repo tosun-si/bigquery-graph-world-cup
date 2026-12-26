@@ -1,0 +1,23 @@
+{
+  "arm": "tables",
+  "id": "q04",
+  "run": 3,
+  "question": "How many goals did players from English clubs score, and how many such players were there?",
+  "truth": "81 goals / 199 players",
+  "sql": [
+    "SELECT COUNT(*) AS player_count,\n       SUM(p.goals) AS total_goals\nFROM `gb-poc-373711.fifa_world_cup_2026.players` AS p\nWHERE LOWER(p.club_country) = 'eng';"
+  ],
+  "data": [
+    [
+      {
+        "player_count": 199.0,
+        "total_goals": 81.0
+      }
+    ]
+  ],
+  "answer": [
+    "There were **199** players from English clubs, and they scored a total of **81** goals."
+  ],
+  "errors": [],
+  "seconds": 8.9
+}

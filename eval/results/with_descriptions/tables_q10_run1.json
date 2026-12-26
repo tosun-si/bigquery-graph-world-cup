@@ -1,0 +1,23 @@
+{
+  "arm": "tables",
+  "id": "q10",
+  "run": 1,
+  "question": "For players under 23, how many goals did they score and how many matches did they start in total?",
+  "truth": "38 goals / 231 starts",
+  "sql": [
+    "SELECT SUM(p.goals) AS total_goals,\n       SUM(p.matches_started) AS total_matches_started\nFROM `gb-poc-373711`.`fifa_world_cup_2026`.`players` AS p\nWHERE p.age_at_tournament < 23;"
+  ],
+  "data": [
+    [
+      {
+        "total_matches_started": 231.0,
+        "total_goals": 38.0
+      }
+    ]
+  ],
+  "answer": [
+    "Players under 23 scored **38** goals and started **231** matches in total."
+  ],
+  "errors": [],
+  "seconds": 6.8
+}

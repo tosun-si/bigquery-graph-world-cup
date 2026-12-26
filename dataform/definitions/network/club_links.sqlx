@@ -1,0 +1,9 @@
+config {
+  type: "table",
+  description: "One row per unordered pair of players from the same club.",
+  assertions: { uniqueKey: ["src_name", "src_team", "dst_name", "dst_team"] }
+}
+SELECT a.player_name AS src_name, a.team AS src_team, b.player_name AS dst_name, b.team AS dst_team, a.club
+FROM ${ref("player_nodes")} a
+JOIN ${ref("player_nodes")} b
+  ON a.club = b.club AND CONCAT(a.player_name, '|', a.team) < CONCAT(b.player_name, '|', b.team)

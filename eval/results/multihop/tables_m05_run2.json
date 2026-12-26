@@ -1,0 +1,23 @@
+{
+  "arm": "tables",
+  "id": "m05",
+  "run": 2,
+  "question": "How many different national teams did the referee of the final officiate during the tournament?",
+  "truth": "Slavko Vincic: 8 teams",
+  "sql": [
+    "WITH final_referee AS\n  (SELECT referee\n   FROM `gb-poc-373711`.`fifa_world_cup_2026`.`matches`\n   WHERE LOWER(stage) = 'final'\n   LIMIT 1),\n     referee_teams AS\n  (SELECT m.home_team AS team\n   FROM `gb-poc-373711`.`fifa_world_cup_2026`.`matches` AS m\n   INNER JOIN final_referee AS fr ON m.referee = fr.referee\n   UNION DISTINCT SELECT m.away_team AS team\n   FROM `gb-poc-373711`.`fifa_world_cup_2026`.`matches` AS m\n   INNER JOIN final_referee AS fr ON m.referee = fr.referee)\nSELECT fr.referee AS final_referee,\n       COUNT(rt.team) AS distinct_teams_officiated\nFROM final_referee AS fr\nCROSS JOIN referee_teams AS rt\nGROUP BY fr.referee"
+  ],
+  "data": [
+    [
+      {
+        "final_referee": "Slavko Vincic",
+        "distinct_teams_officiated": 8.0
+      }
+    ]
+  ],
+  "answer": [
+    "The referee of the 2026 FIFA World Cup final, **Slavko Vincic**, officiated **8** different national teams during the tournament."
+  ],
+  "errors": [],
+  "seconds": 9.5
+}

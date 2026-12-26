@@ -1,0 +1,22 @@
+{
+  "arm": "tables",
+  "id": "q13",
+  "run": 3,
+  "question": "What was the total attendance of the matches in which Kylian Mbappé scored?",
+  "truth": "426145",
+  "sql": [
+    "SELECT SUM(m.attendance) AS total_attendance\nFROM `gb-poc-373711.fifa_world_cup_2026_nodesc.matches` AS m\nINNER JOIN `gb-poc-373711.fifa_world_cup_2026_nodesc.player_matches` AS pm ON m.match_id = pm.match_id\nWHERE LOWER(pm.player_search_name) = 'kylian mbappe'\n  AND pm.goals > 0"
+  ],
+  "data": [
+    [
+      {
+        "total_attendance": 426145.0
+      }
+    ]
+  ],
+  "answer": [
+    "The total attendance of the matches in which Kylian Mbappé scored is **426,145**."
+  ],
+  "errors": [],
+  "seconds": 7.7
+}

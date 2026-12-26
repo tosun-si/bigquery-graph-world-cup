@@ -1,0 +1,22 @@
+{
+  "arm": "graph",
+  "id": "q03",
+  "run": 3,
+  "question": "How many goals did France players score in knockout-stage matches?",
+  "truth": "10",
+  "sql": [
+    "SELECT AGG(Appearance_appearance_goals) AS total_goals\nFROM GRAPH_EXPAND(\"gb-poc-373711.fifa_world_cup_2026_nodesc.world_cup_graph_measures\", start_node => \"Appearance\")\nWHERE LOWER(Appearance_team) = 'france'\n  AND LOWER(Appearance_stage) != 'group stage'"
+  ],
+  "data": [
+    [
+      {
+        "total_goals": 10.0
+      }
+    ]
+  ],
+  "answer": [
+    "France players scored **10 goals** in knockout-stage matches."
+  ],
+  "errors": [],
+  "seconds": 7.8
+}

@@ -1,0 +1,22 @@
+{
+  "arm": "tables",
+  "id": "m01",
+  "run": 2,
+  "question": "How many distinct pairs of club teammates faced each other in a World Cup match, both playing on opposing sides in the same match?",
+  "truth": "137",
+  "sql": [
+    "WITH player_match_clubs AS\n  (SELECT pm.match_id,\n          pm.player_name,\n          pm.team,\n          pm.opponent,\n          p.club\n   FROM `gb-poc-373711.fifa_world_cup_2026.player_matches` AS pm\n   INNER JOIN `gb-poc-373711.fifa_world_cup_2026.players` AS p ON pm.player_name = p.player_name\n   AND pm.team = p.team\n   WHERE p.club IS NOT NULL ),\n     distinct_pairs AS\n  (SELECT DISTINCT a.player_name AS player_1,\n                   b.player_name AS player_2,\n                   a.club\n   FROM player_match_clubs AS a\n   INNER JOIN player_match_clubs AS b ON a.match_id = b.match_id\n   AND LOWER(a.club) = LOWER(b.club)\n   AND a.team = b.opponent\n   AND a.player_name < b.player_name)\nSELECT COUNT(*) AS distinct_teammate_pairs\nFROM distinct_pairs"
+  ],
+  "data": [
+    [
+      {
+        "distinct_teammate_pairs": 137.0
+      }
+    ]
+  ],
+  "answer": [
+    "There were **137** distinct pairs of club teammates who faced each other on opposing sides in a 2026 World Cup match."
+  ],
+  "errors": [],
+  "seconds": 8.9
+}

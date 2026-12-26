@@ -1,0 +1,22 @@
+{
+  "arm": "tables",
+  "id": "q03",
+  "run": 2,
+  "question": "How many goals did France players score in knockout-stage matches?",
+  "truth": "10",
+  "sql": [
+    "SELECT SUM(pm.goals) AS total_knockout_goals\nFROM `gb-poc-373711.fifa_world_cup_2026_nodesc.player_matches` AS pm\nWHERE LOWER(pm.team) = 'france'\n  AND LOWER(pm.stage) != 'group stage';"
+  ],
+  "data": [
+    [
+      {
+        "total_knockout_goals": 10.0
+      }
+    ]
+  ],
+  "answer": [
+    "France players scored a total of **10 goals** in knockout-stage matches."
+  ],
+  "errors": [],
+  "seconds": 7.9
+}

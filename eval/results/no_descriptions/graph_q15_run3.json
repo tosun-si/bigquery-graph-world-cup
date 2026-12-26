@@ -1,0 +1,25 @@
+{
+  "arm": "graph",
+  "id": "q15",
+  "run": 3,
+  "question": "What is the average number of goals per match in the knockout stage?",
+  "truth": "2.91",
+  "sql": [
+    "SELECT ROUND(SAFE_DIVIDE(AGG(Match_match_goals), AGG(Match_match_count)), 2) AS avg_goals_per_match,\n       AGG(Match_match_goals) AS total_goals,\n       AGG(Match_match_count) AS total_matches\nFROM GRAPH_EXPAND(\"gb-poc-373711.fifa_world_cup_2026_nodesc.world_cup_graph_measures\", start_node => \"Match\")\nWHERE LOWER(Match_stage) NOT LIKE '%group%'"
+  ],
+  "data": [
+    [
+      {
+        "avg_goals_per_match": 2.91,
+        "total_matches": 32.0,
+        "total_goals": 93.0
+      }
+    ]
+  ],
+  "answer": [
+    "The average number of goals per match in the knockout stage is **2.91** (93 total goals across 32 matches).",
+    "I assumed \"knockout stage\" refers to all tournament stages excluding the group stage. Let me know if you meant specific knockout rounds only."
+  ],
+  "errors": [],
+  "seconds": 7.5
+}

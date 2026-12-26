@@ -1,0 +1,99 @@
+{
+  "arm": "tables",
+  "id": "q11",
+  "run": 3,
+  "question": "Who was the top scorer of the tournament?",
+  "truth": "Kylian Mbappé 10",
+  "sql": [
+    "SELECT p.player_name,\n       p.team,\n       p.goals,\n       p.assists,\n       p.matches_played,\n       p.minutes_played\nFROM `gb-poc-373711`.`fifa_world_cup_2026_nodesc`.`players` AS p\nWHERE p.goals > 0\nORDER BY p.goals DESC,\n         p.assists DESC,\n         p.minutes_played ASC\nLIMIT 10"
+  ],
+  "data": [
+    [
+      {
+        "goals": 10.0,
+        "matches_played": 8.0,
+        "player_name": "Kylian Mbappé",
+        "minutes_played": 698.0,
+        "assists": 4.0,
+        "team": "France"
+      },
+      {
+        "assists": 4.0,
+        "player_name": "Lionel Messi",
+        "matches_played": 8.0,
+        "minutes_played": 740.0,
+        "goals": 8.0,
+        "team": "Argentina"
+      },
+      {
+        "assists": 1.0,
+        "matches_played": 8.0,
+        "player_name": "Jude Bellingham",
+        "minutes_played": 616.0,
+        "goals": 7.0,
+        "team": "England"
+      },
+      {
+        "assists": 0.0,
+        "matches_played": 5.0,
+        "player_name": "Erling Haaland",
+        "minutes_played": 476.0,
+        "goals": 7.0,
+        "team": "Norway"
+      },
+      {
+        "goals": 6.0,
+        "player_name": "Ousmane Dembélé",
+        "matches_played": 8.0,
+        "minutes_played": 596.0,
+        "assists": 2.0,
+        "team": "France"
+      },
+      {
+        "assists": 1.0,
+        "player_name": "Harry Kane",
+        "matches_played": 7.0,
+        "minutes_played": 654.0,
+        "goals": 6.0,
+        "team": "England"
+      },
+      {
+        "goals": 5.0,
+        "player_name": "Mikel Oyarzabal",
+        "matches_played": 8.0,
+        "minutes_played": 607.0,
+        "assists": 1.0,
+        "team": "Spain"
+      },
+      {
+        "goals": 4.0,
+        "matches_played": 4.0,
+        "player_name": "Ismaïla Sarr",
+        "minutes_played": 366.0,
+        "assists": 1.0,
+        "team": "Senegal"
+      },
+      {
+        "goals": 4.0,
+        "player_name": "Julián Quiñones",
+        "matches_played": 5.0,
+        "minutes_played": 414.0,
+        "assists": 1.0,
+        "team": "Mexico"
+      },
+      {
+        "goals": 4.0,
+        "player_name": "Vinícius Júnior",
+        "matches_played": 5.0,
+        "minutes_played": 441.0,
+        "assists": 1.0,
+        "team": "Brazil"
+      }
+    ]
+  ],
+  "answer": [
+    "**Kylian Mbappé** (France) was the top scorer of the tournament with **10 goals** (and 4 assists) in 8 matches."
+  ],
+  "errors": [],
+  "seconds": 8.4
+}

@@ -1,0 +1,59 @@
+{
+  "arm": "tables",
+  "id": "q11",
+  "run": 1,
+  "question": "Who was the top scorer of the tournament?",
+  "truth": "Kylian Mbappé 10",
+  "sql": [
+    "SELECT player_name,\n       team,\n       goals,\n       assists,\n       penalty_goals,\n       minutes_played\nFROM `gb-poc-373711.fifa_world_cup_2026.players`\nORDER BY goals DESC,\n         minutes_played ASC\nLIMIT 5"
+  ],
+  "data": [
+    [
+      {
+        "team": "France",
+        "assists": 4.0,
+        "player_name": "Kylian Mbappé",
+        "penalty_goals": 1.0,
+        "minutes_played": 698.0,
+        "goals": 10.0
+      },
+      {
+        "team": "Argentina",
+        "assists": 4.0,
+        "player_name": "Lionel Messi",
+        "penalty_goals": 0.0,
+        "minutes_played": 740.0,
+        "goals": 8.0
+      },
+      {
+        "team": "Norway",
+        "assists": 0.0,
+        "player_name": "Erling Haaland",
+        "penalty_goals": 0.0,
+        "minutes_played": 476.0,
+        "goals": 7.0
+      },
+      {
+        "team": "England",
+        "assists": 1.0,
+        "player_name": "Jude Bellingham",
+        "penalty_goals": 0.0,
+        "minutes_played": 616.0,
+        "goals": 7.0
+      },
+      {
+        "team": "France",
+        "assists": 2.0,
+        "player_name": "Ousmane Dembélé",
+        "penalty_goals": 0.0,
+        "minutes_played": 596.0,
+        "goals": 6.0
+      }
+    ]
+  ],
+  "answer": [
+    "The top scorer of the 2026 FIFA World Cup was **Kylian Mbappé** (France) with **10 goals** (including 1 penalty goal) and **4 assists** in 698 minutes played."
+  ],
+  "errors": [],
+  "seconds": 8.0
+}

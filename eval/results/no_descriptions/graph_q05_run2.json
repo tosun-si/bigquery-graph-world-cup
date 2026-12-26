@@ -1,0 +1,23 @@
+{
+  "arm": "graph",
+  "id": "q05",
+  "run": 2,
+  "question": "What is the total number of tournament goals scored by the players who played in the final?",
+  "truth": "27",
+  "sql": [
+    "WITH final_players AS\n  (SELECT DISTINCT Player_player_name,\n                   Player_team,\n                   Player_goals\n   FROM GRAPH_EXPAND(\"gb-poc-373711.fifa_world_cup_2026_nodesc.world_cup_graph_measures\", start_node => \"Appearance\")\n   WHERE LOWER(Match_stage) = 'final' )\nSELECT SUM(Player_goals) AS total_tournament_goals,\n       COUNT(*) AS final_players_count\nFROM final_players"
+  ],
+  "data": [
+    [
+      {
+        "total_tournament_goals": 27.0,
+        "final_players_count": 34.0
+      }
+    ]
+  ],
+  "answer": [
+    "The 34 players who played in the final scored a combined total of **27** tournament goals."
+  ],
+  "errors": [],
+  "seconds": 10.3
+}

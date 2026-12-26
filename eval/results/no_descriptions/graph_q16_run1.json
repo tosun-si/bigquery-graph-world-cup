@@ -1,0 +1,23 @@
+{
+  "arm": "graph",
+  "id": "q16",
+  "run": 1,
+  "question": "How many goals did Argentina forwards score in the tournament, and in how many matches did at least one Argentina forward play?",
+  "truth": "12 goals / 8 matches",
+  "sql": [
+    "WITH forward_goals AS\n  (SELECT AGG(Player_total_goals) AS total_goals\n   FROM GRAPH_EXPAND(\"gb-poc-373711.fifa_world_cup_2026_nodesc.world_cup_graph_measures\", start_node => \"Player\")\n   WHERE LOWER(Player_team) = 'argentina'\n     AND LOWER(Player_position) = 'fw' ),\n     forward_matches AS\n  (SELECT COUNT(DISTINCT Match_match_id) AS matches_played\n   FROM GRAPH_EXPAND(\"gb-poc-373711.fifa_world_cup_2026_nodesc.world_cup_graph_measures\", start_node => \"Appearance\")\n   WHERE LOWER(Player_team) = 'argentina'\n     AND LOWER(Player_position) = 'fw' )\nSELECT fg.total_goals,\n       fm.matches_played\nFROM forward_goals AS fg\nCROSS JOIN forward_matches AS fm"
+  ],
+  "data": [
+    [
+      {
+        "total_goals": 12.0,
+        "matches_played": 8.0
+      }
+    ]
+  ],
+  "answer": [
+    "Argentina forwards (`FW`) scored **12 goals** in the tournament and played in **8 matches**."
+  ],
+  "errors": [],
+  "seconds": 19.2
+}

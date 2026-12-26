@@ -1,0 +1,23 @@
+{
+  "arm": "tables",
+  "id": "q06",
+  "run": 3,
+  "question": "What is the average age of the players who played in the final?",
+  "truth": "27.85",
+  "sql": [
+    "SELECT ROUND(AVG(p.age_at_tournament), 2) AS average_age,\n       COUNT(DISTINCT pm.player_name) AS player_count\nFROM `gb-poc-373711`.`fifa_world_cup_2026_nodesc`.`player_matches` AS pm\nINNER JOIN `gb-poc-373711`.`fifa_world_cup_2026_nodesc`.`players` AS p ON pm.player_name = p.player_name\nAND pm.team = p.team\nWHERE LOWER(pm.stage) = 'final'\n  AND pm.minutes_played > 0"
+  ],
+  "data": [
+    [
+      {
+        "player_count": 34.0,
+        "average_age": 27.85
+      }
+    ]
+  ],
+  "answer": [
+    "The average age of the 34 players who played in the final is **27.85 years**."
+  ],
+  "errors": [],
+  "seconds": 7.9
+}

@@ -1,0 +1,8 @@
+[
+ {"id": "m01", "trap": false, "q": "How many distinct pairs of club teammates faced each other in a World Cup match, both playing on opposing sides in the same match?", "truth": "137"},
+ {"id": "m02", "trap": false, "q": "Which clubs had players on both sides of the final, playing in that match?", "truth": "Atlético de Madrid, Chelsea, Tottenham"},
+ {"id": "m03", "trap": false, "q": "How many distinct players shared the pitch with Lionel Messi (teammates or opponents who played in at least one of the matches he played)?", "truth": "153"},
+ {"id": "m04", "trap": false, "q": "Which players from Kylian Mbappé's club played against France in a match where Mbappé also played?", "truth": "Brahim Díaz, Jude Bellingham"},
+ {"id": "m05", "trap": false, "q": "How many different national teams did the referee of the final officiate during the tournament?", "truth": "Slavko Vincic: 8 teams"},
+ {"id": "m06", "trap": false, "q": "Which teams were knocked out in the knockout stage by a team that was itself later knocked out by the champion?", "truth": "Cape Verde, Croatia, Egypt, England, Morocco, Paraguay, Senegal, Sweden, Switzerland, United States"}
+]

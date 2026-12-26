@@ -1,0 +1,79 @@
+{
+  "arm": "tables",
+  "id": "m06",
+  "run": 3,
+  "question": "Which teams were knocked out in the knockout stage by a team that was itself later knocked out by the champion?",
+  "truth": "Cape Verde, Croatia, Egypt, England, Morocco, Paraguay, Senegal, Sweden, Switzerland, United States",
+  "sql": [
+    "WITH champion AS\n  (SELECT team\n   FROM `gb-poc-373711`.`fifa_world_cup_2026`.`teams`\n   WHERE LOWER(stage_reached) = 'champion' ),\n     knocked_out_by_champion AS\n  (SELECT tm.team AS intermediate_team,\n          tm.stage AS intermediate_eliminated_stage,\n          tm.stage_order AS intermediate_eliminated_stage_order\n   FROM `gb-poc-373711`.`fifa_world_cup_2026`.`team_matches` AS tm\n   INNER JOIN champion AS c ON tm.opponent = c.team\n   WHERE tm.stage_order >= 2\n     AND tm.result = 'L' )\nSELECT tm.team AS knocked_out_team,\n       tm.stage AS knocked_out_stage,\n       tm.opponent AS knocked_out_by,\n       kbc.intermediate_eliminated_stage AS knocked_out_by_champion_in\nFROM `gb-poc-373711`.`fifa_world_cup_2026`.`team_matches` AS tm\nINNER JOIN knocked_out_by_champion AS kbc ON tm.opponent = kbc.intermediate_team\nWHERE tm.stage_order >= 2\n  AND tm.result = 'L'\n  AND tm.stage_order < kbc.intermediate_eliminated_stage_order\nORDER BY tm.stage_order,\n         tm.team;"
+  ],
+  "data": [
+    [
+      {
+        "knocked_out_by": "Argentina",
+        "knocked_out_by_champion_in": "Final",
+        "knocked_out_stage": "Round of 32",
+        "knocked_out_team": "Cape Verde"
+      },
+      {
+        "knocked_out_by": "Portugal",
+        "knocked_out_team": "Croatia",
+        "knocked_out_by_champion_in": "Round of 16",
+        "knocked_out_stage": "Round of 32"
+      },
+      {
+        "knocked_out_by": "Belgium",
+        "knocked_out_team": "Senegal",
+        "knocked_out_by_champion_in": "Quarter-final",
+        "knocked_out_stage": "Round of 32"
+      },
+      {
+        "knocked_out_by": "France",
+        "knocked_out_stage": "Round of 32",
+        "knocked_out_team": "Sweden",
+        "knocked_out_by_champion_in": "Semi-final"
+      },
+      {
+        "knocked_out_by": "Argentina",
+        "knocked_out_stage": "Round of 16",
+        "knocked_out_by_champion_in": "Final",
+        "knocked_out_team": "Egypt"
+      },
+      {
+        "knocked_out_by": "France",
+        "knocked_out_team": "Paraguay",
+        "knocked_out_stage": "Round of 16",
+        "knocked_out_by_champion_in": "Semi-final"
+      },
+      {
+        "knocked_out_by": "Belgium",
+        "knocked_out_by_champion_in": "Quarter-final",
+        "knocked_out_stage": "Round of 16",
+        "knocked_out_team": "United States"
+      },
+      {
+        "knocked_out_by": "France",
+        "knocked_out_by_champion_in": "Semi-final",
+        "knocked_out_team": "Morocco",
+        "knocked_out_stage": "Quarter-final"
+      },
+      {
+        "knocked_out_by": "Argentina",
+        "knocked_out_by_champion_in": "Final",
+        "knocked_out_team": "Switzerland",
+        "knocked_out_stage": "Quarter-final"
+      },
+      {
+        "knocked_out_by": "Argentina",
+        "knocked_out_by_champion_in": "Final",
+        "knocked_out_stage": "Semi-final",
+        "knocked_out_team": "England"
+      }
+    ]
+  ],
+  "answer": [
+    "Ten teams were knocked out in the knockout stage by a team that was later eliminated by the champion: **Cape Verde**, **Croatia**, **Senegal**, **Sweden**, **Egypt**, **Paraguay**, **United States**, **Morocco**, **Switzerland**, and **England** (eliminated by **Argentina**, **France**, **Belgium**, or **Portugal**)."
+  ],
+  "errors": [],
+  "seconds": 14.1
+}

@@ -1,0 +1,12 @@
+config {
+  type: "view",
+  description: "Shortest distance from Kylian Mbappé to every player (1 hop = Player-Link-Player)."
+}
+SELECT mbappe_number, COUNT(*) AS players
+FROM GRAPH_TABLE(
+  ${ref("player_network")}
+  MATCH ANY SHORTEST (a:Player)-[e]-{2,10}(b:Player)
+  WHERE a.player_search_name = 'kylian mbappe' AND NOT (b.player_name = a.player_name AND b.team = a.team)
+  COLUMNS (DIV(ARRAY_LENGTH(e), 2) AS mbappe_number)
+)
+GROUP BY mbappe_number

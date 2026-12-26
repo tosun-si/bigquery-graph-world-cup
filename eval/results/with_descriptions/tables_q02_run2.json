@@ -1,0 +1,23 @@
+{
+  "arm": "tables",
+  "id": "q02",
+  "run": 2,
+  "question": "How many goals did France players score in the tournament, and how many knockout-stage appearances did they make in total?",
+  "truth": "20 goals / 76 appearances",
+  "sql": [
+    "SELECT SUM(pm.goals) AS total_goals,\n       COUNTIF(pm.stage_order > 1) AS knockout_stage_appearances\nFROM `gb-poc-373711.fifa_world_cup_2026.player_matches` AS pm\nWHERE LOWER(pm.team) = 'france'"
+  ],
+  "data": [
+    [
+      {
+        "total_goals": 20.0,
+        "knockout_stage_appearances": 76.0
+      }
+    ]
+  ],
+  "answer": [
+    "France players scored **20 goals** in the tournament and made **76 knockout-stage appearances** in total."
+  ],
+  "errors": [],
+  "seconds": 10.9
+}

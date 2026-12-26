@@ -1,0 +1,22 @@
+{
+  "arm": "tables",
+  "id": "m03",
+  "run": 3,
+  "question": "How many distinct players shared the pitch with Lionel Messi (teammates or opponents who played in at least one of the matches he played)?",
+  "truth": "153",
+  "sql": [
+    "WITH messi_matches AS\n  (SELECT DISTINCT match_id\n   FROM `gb-poc-373711`.`fifa_world_cup_2026`.`player_matches`\n   WHERE LOWER(player_search_name) = 'lionel messi' )\nSELECT COUNT(DISTINCT pm.player_name) AS distinct_players_count\nFROM `gb-poc-373711`.`fifa_world_cup_2026`.`player_matches` AS pm\nINNER JOIN messi_matches AS mm ON pm.match_id = mm.match_id\nWHERE LOWER(pm.player_search_name) != 'lionel messi'"
+  ],
+  "data": [
+    [
+      {
+        "distinct_players_count": 153.0
+      }
+    ]
+  ],
+  "answer": [
+    "153 distinct players (teammates and opponents) shared the pitch with Lionel Messi across the matches he played in the 2026 FIFA World Cup."
+  ],
+  "errors": [],
+  "seconds": 8.7
+}

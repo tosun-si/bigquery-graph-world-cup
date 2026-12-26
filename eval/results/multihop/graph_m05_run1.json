@@ -1,0 +1,14 @@
+{
+  "arm": "graph",
+  "id": "m05",
+  "run": 1,
+  "question": "How many different national teams did the referee of the final officiate during the tournament?",
+  "truth": "Slavko Vincic: 8 teams",
+  "sql": [],
+  "data": [],
+  "answer": [
+    "I cannot answer this question because the `referee` property is missing from the `world_cup_graph_measures` graph schema (specifically on the `Match` node). Please update the graph definition to include referee information if you would like to analyze referee assignments."
+  ],
+  "errors": [],
+  "seconds": 5.6
+}

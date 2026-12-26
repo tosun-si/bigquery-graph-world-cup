@@ -1,0 +1,79 @@
+{
+  "arm": "graph",
+  "id": "q11",
+  "run": 3,
+  "question": "Who was the top scorer of the tournament?",
+  "truth": "Kylian Mbappé 10",
+  "sql": [
+    "SELECT Player_player_name,\n       Player_team,\n       AGG(Player_total_goals) AS total_goals,\n       AGG(Player_total_assists) AS total_assists\nFROM GRAPH_EXPAND(\"gb-poc-373711.fifa_world_cup_2026_nodesc.world_cup_graph_measures\", start_node => \"Player\")\nGROUP BY Player_player_name,\n         Player_team\nORDER BY total_goals DESC,\n         total_assists DESC\nLIMIT 10"
+  ],
+  "data": [
+    [
+      {
+        "total_goals": 10.0,
+        "total_assists": 4.0,
+        "Player_player_name": "Kylian Mbappé",
+        "Player_team": "France"
+      },
+      {
+        "total_assists": 4.0,
+        "total_goals": 8.0,
+        "Player_team": "Argentina",
+        "Player_player_name": "Lionel Messi"
+      },
+      {
+        "total_assists": 1.0,
+        "total_goals": 7.0,
+        "Player_player_name": "Jude Bellingham",
+        "Player_team": "England"
+      },
+      {
+        "total_goals": 7.0,
+        "total_assists": 0.0,
+        "Player_player_name": "Erling Haaland",
+        "Player_team": "Norway"
+      },
+      {
+        "total_goals": 6.0,
+        "total_assists": 2.0,
+        "Player_team": "France",
+        "Player_player_name": "Ousmane Dembélé"
+      },
+      {
+        "total_goals": 6.0,
+        "total_assists": 1.0,
+        "Player_player_name": "Harry Kane",
+        "Player_team": "England"
+      },
+      {
+        "total_assists": 1.0,
+        "total_goals": 5.0,
+        "Player_team": "Spain",
+        "Player_player_name": "Mikel Oyarzabal"
+      },
+      {
+        "total_goals": 4.0,
+        "total_assists": 1.0,
+        "Player_player_name": "Ismaïla Sarr",
+        "Player_team": "Senegal"
+      },
+      {
+        "total_goals": 4.0,
+        "total_assists": 1.0,
+        "Player_player_name": "Julián Quiñones",
+        "Player_team": "Mexico"
+      },
+      {
+        "total_goals": 4.0,
+        "total_assists": 1.0,
+        "Player_player_name": "Vinícius Júnior",
+        "Player_team": "Brazil"
+      }
+    ]
+  ],
+  "answer": [
+    "The top scorer of the tournament was **Kylian Mbappé** (France) with **10 goals** (and 4 assists), followed by **Lionel Messi** (Argentina) with **8 goals**."
+  ],
+  "errors": [],
+  "seconds": 7.6
+}

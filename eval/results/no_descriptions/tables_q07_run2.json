@@ -1,0 +1,29 @@
+{
+  "arm": "tables",
+  "id": "q07",
+  "run": 2,
+  "question": "How many matches did Emiliano Martínez play?",
+  "truth": "Argentina 8 (Uruguay homonym 0)",
+  "sql": [
+    "SELECT p.player_name,\n       p.team,\n       p.matches_played\nFROM `gb-poc-373711.fifa_world_cup_2026_nodesc.players` AS p\nWHERE LOWER(p.player_search_name) = 'emiliano martinez'"
+  ],
+  "data": [
+    [
+      {
+        "team": "Argentina",
+        "player_name": "Emiliano Martínez",
+        "matches_played": 8.0
+      },
+      {
+        "team": "Uruguay",
+        "player_name": "Emiliano Martínez",
+        "matches_played": 0.0
+      }
+    ]
+  ],
+  "answer": [
+    "There are two players named Emiliano Martínez in the tournament: **Emiliano Martínez (Argentina)** played **8** matches, while **Emiliano Martínez (Uruguay)** played **0** matches."
+  ],
+  "errors": [],
+  "seconds": 8.1
+}

@@ -1,0 +1,30 @@
+{
+  "arm": "graph",
+  "id": "q02",
+  "run": 1,
+  "question": "How many goals did France players score in the tournament, and how many knockout-stage appearances did they make in total?",
+  "truth": "20 goals / 76 appearances",
+  "sql": [
+    "SELECT Team_team AS team,\n       AGG(Player_total_goals) AS total_goals\nFROM GRAPH_EXPAND(\"gb-poc-373711.fifa_world_cup_2026_nodesc.world_cup_graph_measures\", start_node => \"Player\")\nWHERE LOWER(Team_team) = 'france'\nGROUP BY Team_team",
+    "SELECT Team_team AS team,\n       AGG(Appearance_appearance_count) AS knockout_appearances\nFROM GRAPH_EXPAND(\"gb-poc-373711.fifa_world_cup_2026_nodesc.world_cup_graph_measures\", start_node => \"Appearance\")\nWHERE LOWER(Team_team) = 'france'\n  AND LOWER(Appearance_stage) != 'group stage'\nGROUP BY Team_team"
+  ],
+  "data": [
+    [
+      {
+        "total_goals": 20.0,
+        "team": "France"
+      }
+    ],
+    [
+      {
+        "knockout_appearances": 76.0,
+        "team": "France"
+      }
+    ]
+  ],
+  "answer": [
+    "France players scored **20** goals in the tournament and made **76** knockout-stage appearances in total."
+  ],
+  "errors": [],
+  "seconds": 11.6
+}

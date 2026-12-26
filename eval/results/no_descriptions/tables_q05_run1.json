@@ -1,0 +1,22 @@
+{
+  "arm": "tables",
+  "id": "q05",
+  "run": 1,
+  "question": "What is the total number of tournament goals scored by the players who played in the final?",
+  "truth": "27",
+  "sql": [
+    "SELECT SUM(p.goals) AS total_tournament_goals\nFROM `gb-poc-373711.fifa_world_cup_2026_nodesc.players` AS p\nINNER JOIN\n  (SELECT DISTINCT pm.player_name,\n                   pm.team\n   FROM `gb-poc-373711.fifa_world_cup_2026_nodesc.player_matches` AS pm\n   WHERE LOWER(pm.stage) = 'final'\n     AND pm.minutes_played > 0 ) AS final_players ON p.player_name = final_players.player_name\nAND p.team = final_players.team"
+  ],
+  "data": [
+    [
+      {
+        "total_tournament_goals": 27.0
+      }
+    ]
+  ],
+  "answer": [
+    "The players who played in the final scored a total of **27** tournament goals."
+  ],
+  "errors": [],
+  "seconds": 8.6
+}

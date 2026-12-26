@@ -1,0 +1,22 @@
+{
+  "arm": "tables",
+  "id": "q14",
+  "run": 2,
+  "question": "How many tournament assists did the Spain players who started the final have in total?",
+  "truth": "7 assists / 11 players",
+  "sql": [
+    "SELECT SUM(p.assists) AS total_tournament_assists\nFROM `gb-poc-373711.fifa_world_cup_2026_nodesc.players` AS p\nINNER JOIN `gb-poc-373711.fifa_world_cup_2026_nodesc.player_matches` AS pm ON p.player_name = pm.player_name\nAND p.team = pm.team\nWHERE LOWER(pm.team) = 'spain'\n  AND LOWER(pm.stage) = 'final'\n  AND pm.started = TRUE"
+  ],
+  "data": [
+    [
+      {
+        "total_tournament_assists": 7.0
+      }
+    ]
+  ],
+  "answer": [
+    "The Spain players who started the final had a total of **7** tournament assists."
+  ],
+  "errors": [],
+  "seconds": 12.3
+}

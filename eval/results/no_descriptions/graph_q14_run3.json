@@ -1,0 +1,22 @@
+{
+  "arm": "graph",
+  "id": "q14",
+  "run": 3,
+  "question": "How many tournament assists did the Spain players who started the final have in total?",
+  "truth": "7 assists / 11 players",
+  "sql": [
+    "SELECT AGG(Player_total_assists) AS total_assists\nFROM GRAPH_EXPAND(\"gb-poc-373711.fifa_world_cup_2026_nodesc.world_cup_graph_measures\", start_node => \"Appearance\")\nWHERE LOWER(Appearance_team) = 'spain'\n  AND LOWER(Appearance_stage) = 'final'\n  AND Appearance_started = TRUE"
+  ],
+  "data": [
+    [
+      {
+        "total_assists": 7.0
+      }
+    ]
+  ],
+  "answer": [
+    "The Spain players who started the final had **7** tournament assists in total."
+  ],
+  "errors": [],
+  "seconds": 8.1
+}

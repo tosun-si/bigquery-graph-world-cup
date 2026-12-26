@@ -1,0 +1,22 @@
+{
+  "arm": "graph",
+  "id": "m03",
+  "run": 3,
+  "question": "How many distinct players shared the pitch with Lionel Messi (teammates or opponents who played in at least one of the matches he played)?",
+  "truth": "153",
+  "sql": [
+    "GRAPH `gb-poc-373711.fifa_world_cup_2026.world_cup_graph_measures`\nMATCH (messi:Player)<-[:OF_PLAYER]-(:Appearance)-[:IN_MATCH]->(:Match)<-[:IN_MATCH]-(:Appearance)-[:OF_PLAYER]->(other:Player)\nFILTER LOWER(messi.player_name) = 'lionel messi' AND other != messi\nRETURN COUNT(DISTINCT ELEMENT_ID(other)) AS distinct_players_count"
+  ],
+  "data": [
+    [
+      {
+        "distinct_players_count": 153.0
+      }
+    ]
+  ],
+  "answer": [
+    "**153** distinct players (teammates or opponents) shared the pitch with Lionel Messi in at least one of the matches he played."
+  ],
+  "errors": [],
+  "seconds": 11.9
+}

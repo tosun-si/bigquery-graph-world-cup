@@ -1,0 +1,18 @@
+[
+ {"id": "q01", "trap": false, "q": "How many goals did France players score in the tournament?", "truth": "20"},
+ {"id": "q02", "trap": true,  "q": "How many goals did France players score in the tournament, and how many knockout-stage appearances did they make in total?", "truth": "20 goals / 76 appearances"},
+ {"id": "q03", "trap": false, "q": "How many goals did France players score in knockout-stage matches?", "truth": "10"},
+ {"id": "q04", "trap": false, "q": "How many goals did players from English clubs score, and how many such players were there?", "truth": "81 goals / 199 players"},
+ {"id": "q05", "trap": true,  "q": "What is the total number of tournament goals scored by the players who played in the final?", "truth": "27"},
+ {"id": "q06", "trap": true,  "q": "What is the average age of the players who played in the final?", "truth": "27.85"},
+ {"id": "q07", "trap": false, "q": "How many matches did Emiliano Martínez play?", "truth": "Argentina 8 (Uruguay homonym 0)"},
+ {"id": "q08", "trap": false, "q": "How many goals did players score per confederation?", "truth": "UEFA 144, CAF 53, CONMEBOL 41, CONCACAF 29, AFC 23, OFC 4"},
+ {"id": "q09", "trap": true,  "q": "Per confederation, how many goals did players score and how many match appearances did they make?", "truth": "UEFA 144/1269, CAF 53/664, CONMEBOL 41/472, CONCACAF 29/375, AFC 23/460, OFC 4/48"},
+ {"id": "q10", "trap": true,  "q": "For players under 23, how many goals did they score and how many matches did they start in total?", "truth": "38 goals / 231 starts"},
+ {"id": "q11", "trap": false, "q": "Who was the top scorer of the tournament?", "truth": "Kylian Mbappé 10"},
+ {"id": "q12", "trap": false, "q": "Which 3 clubs had the most goals scored by their players at the tournament?", "truth": "Real Madrid 22, PSG 16, Arsenal 13"},
+ {"id": "q13", "trap": false, "q": "What was the total attendance of the matches in which Kylian Mbappé scored?", "truth": "426145"},
+ {"id": "q14", "trap": true,  "q": "How many tournament assists did the Spain players who started the final have in total?", "truth": "7 assists / 11 players"},
+ {"id": "q15", "trap": false, "q": "What is the average number of goals per match in the knockout stage?", "truth": "2.91"},
+ {"id": "q16", "trap": true,  "q": "How many goals did Argentina forwards score in the tournament, and in how many matches did at least one Argentina forward play?", "truth": "12 goals / 8 matches"}
+]

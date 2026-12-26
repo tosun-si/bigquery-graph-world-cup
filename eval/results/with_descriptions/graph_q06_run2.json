@@ -1,0 +1,22 @@
+{
+  "arm": "graph",
+  "id": "q06",
+  "run": 2,
+  "question": "What is the average age of the players who played in the final?",
+  "truth": "27.85",
+  "sql": [
+    "SELECT AVG(Player_age_at_tournament) AS average_age\nFROM GRAPH_EXPAND(\"gb-poc-373711.fifa_world_cup_2026.world_cup_graph_measures\", start_node => \"Appearance\")\nWHERE LOWER(Appearance_stage) = 'final'"
+  ],
+  "data": [
+    [
+      {
+        "average_age": 27.852941176470583
+      }
+    ]
+  ],
+  "answer": [
+    "The average age of the players who played in the final is **27.85** years."
+  ],
+  "errors": [],
+  "seconds": 10.2
+}

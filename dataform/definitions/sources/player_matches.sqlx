@@ -1,0 +1,1 @@
+config { type: "declaration", database: "gb-poc-373711", schema: "fifa_world_cup_2026", name: "player_matches" }

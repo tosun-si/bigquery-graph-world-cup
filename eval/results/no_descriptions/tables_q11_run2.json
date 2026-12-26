@@ -1,0 +1,59 @@
+{
+  "arm": "tables",
+  "id": "q11",
+  "run": 2,
+  "question": "Who was the top scorer of the tournament?",
+  "truth": "Kylian Mbappé 10",
+  "sql": [
+    "SELECT p.player_name,\n       p.team,\n       p.goals,\n       p.assists,\n       p.minutes_played,\n       p.matches_played\nFROM `gb-poc-373711`.`fifa_world_cup_2026_nodesc`.`players` AS p\nORDER BY p.goals DESC,\n         p.assists DESC,\n         p.minutes_played ASC\nLIMIT 5"
+  ],
+  "data": [
+    [
+      {
+        "minutes_played": 698.0,
+        "team": "France",
+        "matches_played": 8.0,
+        "player_name": "Kylian Mbappé",
+        "goals": 10.0,
+        "assists": 4.0
+      },
+      {
+        "minutes_played": 740.0,
+        "team": "Argentina",
+        "matches_played": 8.0,
+        "player_name": "Lionel Messi",
+        "assists": 4.0,
+        "goals": 8.0
+      },
+      {
+        "minutes_played": 616.0,
+        "team": "England",
+        "player_name": "Jude Bellingham",
+        "matches_played": 8.0,
+        "goals": 7.0,
+        "assists": 1.0
+      },
+      {
+        "minutes_played": 476.0,
+        "team": "Norway",
+        "matches_played": 5.0,
+        "player_name": "Erling Haaland",
+        "goals": 7.0,
+        "assists": 0.0
+      },
+      {
+        "minutes_played": 596.0,
+        "team": "France",
+        "player_name": "Ousmane Dembélé",
+        "matches_played": 8.0,
+        "goals": 6.0,
+        "assists": 2.0
+      }
+    ]
+  ],
+  "answer": [
+    "**Kylian Mbappé** (France) was the top scorer of the tournament with **10 goals** (along with 4 assists in 8 matches)."
+  ],
+  "errors": [],
+  "seconds": 12.7
+}

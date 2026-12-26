@@ -1,0 +1,34 @@
+{
+  "arm": "graph",
+  "id": "m02",
+  "run": 2,
+  "question": "Which clubs had players on both sides of the final, playing in that match?",
+  "truth": "Atlético de Madrid, Chelsea, Tottenham",
+  "sql": [
+    "SELECT Player_club AS club,\n       COUNT(DISTINCT Appearance_team) AS teams_represented,\n       STRING_AGG(DISTINCT CONCAT(Player_player_name, ' (', Appearance_team, ')'), ', '\n                  ORDER BY CONCAT(Player_player_name, ' (', Appearance_team, ')')) AS players\nFROM GRAPH_EXPAND(\"gb-poc-373711.fifa_world_cup_2026.world_cup_graph_measures\", start_node => \"Appearance\")\nWHERE LOWER(Match_stage) = 'final'\n  AND Player_club IS NOT NULL\nGROUP BY Player_club\nHAVING COUNT(DISTINCT Appearance_team) = 2\nORDER BY club"
+  ],
+  "data": [
+    [
+      {
+        "players": "Giuliano Simeone (Argentina), Julián Alvarez (Argentina), Nahuel Molina (Argentina), Nicolás González (Argentina), Álex Baena (Spain)",
+        "teams_represented": 2.0,
+        "club": "Atlético De Madrid"
+      },
+      {
+        "players": "Enzo Fernández (Argentina), Marc Cucurella (Spain)",
+        "teams_represented": 2.0,
+        "club": "Chelsea FC"
+      },
+      {
+        "players": "Cristian Romero (Argentina), Pedro Porro (Spain)",
+        "teams_represented": 2.0,
+        "club": "Tottenham Hotspur FC"
+      }
+    ]
+  ],
+  "answer": [
+    "Three clubs had players on both sides (Argentina and Spain) playing in the 2026 World Cup final: **Atlético De Madrid**, **Chelsea FC**, and **Tottenham Hotspur FC**."
+  ],
+  "errors": [],
+  "seconds": 8.8
+}

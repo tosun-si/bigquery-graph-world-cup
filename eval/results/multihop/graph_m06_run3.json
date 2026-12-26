@@ -1,0 +1,79 @@
+{
+  "arm": "graph",
+  "id": "m06",
+  "run": 3,
+  "question": "Which teams were knocked out in the knockout stage by a team that was itself later knocked out by the champion?",
+  "truth": "Cape Verde, Croatia, Egypt, England, Morocco, Paraguay, Senegal, Sweden, Switzerland, United States",
+  "sql": [
+    "WITH knockout_matches AS\n  (SELECT Match_match_id AS match_id,\n          Match_stage AS stage,\n          Match_stage_order AS stage_order,\n          Match_winner AS winner,\n          CASE\n              WHEN Match_winner = Match_home_team THEN Match_away_team\n              ELSE Match_home_team\n          END AS loser\n   FROM GRAPH_EXPAND(\"gb-poc-373711.fifa_world_cup_2026.world_cup_graph_measures\", start_node => \"Match\")\n   WHERE LOWER(Match_stage) NOT LIKE '%group%'\n     AND LOWER(Match_stage) NOT LIKE '%third%'\n     AND LOWER(Match_stage) NOT LIKE '%3rd%'\n     AND Match_winner IS NOT NULL ),\n     champion AS\n  (SELECT winner AS champion_team\n   FROM knockout_matches\n   WHERE LOWER(stage) = 'final'\n   LIMIT 1),\n     knocked_out_by_champion AS\n  (SELECT km.loser AS team,\n          km.stage AS stage_lost_to_champion,\n          km.stage_order AS stage_order_lost_to_champion\n   FROM knockout_matches AS km\n   CROSS JOIN champion AS c\n   WHERE km.winner = c.champion_team )\nSELECT DISTINCT km.loser AS knocked_out_team,\n                km.stage AS stage_knocked_out,\n                km.winner AS knocked_out_by,\n                kbc.stage_lost_to_champion\nFROM knockout_matches AS km\nINNER JOIN knocked_out_by_champion AS kbc ON km.winner = kbc.team\nWHERE km.stage_order < kbc.stage_order_lost_to_champion\nORDER BY stage_knocked_out,\n         knocked_out_team"
+  ],
+  "data": [
+    [
+      {
+        "knocked_out_by": "France",
+        "stage_lost_to_champion": "Semi-final",
+        "stage_knocked_out": "Quarter-final",
+        "knocked_out_team": "Morocco"
+      },
+      {
+        "knocked_out_by": "Argentina",
+        "stage_lost_to_champion": "Final",
+        "stage_knocked_out": "Quarter-final",
+        "knocked_out_team": "Switzerland"
+      },
+      {
+        "knocked_out_by": "Argentina",
+        "stage_lost_to_champion": "Final",
+        "stage_knocked_out": "Round of 16",
+        "knocked_out_team": "Egypt"
+      },
+      {
+        "stage_lost_to_champion": "Semi-final",
+        "knocked_out_by": "France",
+        "stage_knocked_out": "Round of 16",
+        "knocked_out_team": "Paraguay"
+      },
+      {
+        "stage_lost_to_champion": "Quarter-final",
+        "knocked_out_by": "Belgium",
+        "stage_knocked_out": "Round of 16",
+        "knocked_out_team": "United States"
+      },
+      {
+        "knocked_out_by": "Argentina",
+        "stage_lost_to_champion": "Final",
+        "stage_knocked_out": "Round of 32",
+        "knocked_out_team": "Cape Verde"
+      },
+      {
+        "knocked_out_by": "Portugal",
+        "stage_lost_to_champion": "Round of 16",
+        "stage_knocked_out": "Round of 32",
+        "knocked_out_team": "Croatia"
+      },
+      {
+        "knocked_out_by": "Belgium",
+        "stage_lost_to_champion": "Quarter-final",
+        "stage_knocked_out": "Round of 32",
+        "knocked_out_team": "Senegal"
+      },
+      {
+        "knocked_out_by": "France",
+        "stage_lost_to_champion": "Semi-final",
+        "stage_knocked_out": "Round of 32",
+        "knocked_out_team": "Sweden"
+      },
+      {
+        "knocked_out_by": "Argentina",
+        "stage_lost_to_champion": "Final",
+        "stage_knocked_out": "Semi-final",
+        "knocked_out_team": "England"
+      }
+    ]
+  ],
+  "answer": [
+    "Ten teams were knocked out in the knockout stage by a team that was itself later eliminated by the champion: **Morocco**, **Switzerland**, **Egypt**, **Paraguay**, **United States**, **Cape Verde**, **Croatia**, **Senegal**, **Sweden**, and **England**."
+  ],
+  "errors": [],
+  "seconds": 18.4
+}

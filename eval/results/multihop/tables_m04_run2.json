@@ -1,0 +1,37 @@
+{
+  "arm": "tables",
+  "id": "m04",
+  "run": 2,
+  "question": "Which players from Kylian Mbappé's club played against France in a match where Mbappé also played?",
+  "truth": "Brahim Díaz, Jude Bellingham",
+  "sql": [
+    "WITH mbappe_info AS\n  (SELECT p.club,\n          pm.match_id\n   FROM `gb-poc-373711.fifa_world_cup_2026.players` AS p\n   INNER JOIN `gb-poc-373711.fifa_world_cup_2026.player_matches` AS pm ON p.player_search_name = pm.player_search_name\n   AND p.team = pm.team\n   WHERE LOWER(p.player_search_name) = 'kylian mbappe' )\nSELECT DISTINCT pm.player_name,\n                pm.team,\n                p.club,\n                pm.match_id,\n                pm.match_date,\n                pm.stage,\n                pm.minutes_played\nFROM `gb-poc-373711.fifa_world_cup_2026.player_matches` AS pm\nINNER JOIN `gb-poc-373711.fifa_world_cup_2026.players` AS p ON pm.player_search_name = p.player_search_name\nAND pm.team = p.team\nINNER JOIN mbappe_info AS m ON pm.match_id = m.match_id\nAND p.club = m.club\nWHERE LOWER(pm.opponent) = 'france'\nORDER BY pm.match_date,\n         pm.player_name"
+  ],
+  "data": [
+    [
+      {
+        "minutes_played": 74.0,
+        "stage": "Quarter-final",
+        "team": "Morocco",
+        "match_id": 97.0,
+        "match_date": "2026-07-09",
+        "club": "Real Madrid C. F.",
+        "player_name": "Brahim Díaz"
+      },
+      {
+        "match_date": "2026-07-18",
+        "stage": "Third place",
+        "minutes_played": 11.0,
+        "match_id": 103.0,
+        "team": "England",
+        "club": "Real Madrid C. F.",
+        "player_name": "Jude Bellingham"
+      }
+    ]
+  ],
+  "answer": [
+    "Two players from Kylian Mbappé's club (**Real Madrid C. F.**) played against France in a match where Mbappé also played:\n\n- **Brahim Díaz** (Morocco) in the Quarter-final on 2026-07-09 (74 minutes played)\n- **Jude Bellingham** (England) in the Third place match on 2026-07-18 (11 minutes played)"
+  ],
+  "errors": [],
+  "seconds": 9.1
+}

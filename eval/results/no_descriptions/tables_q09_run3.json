@@ -1,0 +1,49 @@
+{
+  "arm": "tables",
+  "id": "q09",
+  "run": 3,
+  "question": "Per confederation, how many goals did players score and how many match appearances did they make?",
+  "truth": "UEFA 144/1269, CAF 53/664, CONMEBOL 41/472, CONCACAF 29/375, AFC 23/460, OFC 4/48",
+  "sql": [
+    "SELECT p.confederation,\n       SUM(p.goals) AS total_goals,\n       SUM(p.matches_played) AS total_match_appearances\nFROM `gb-poc-373711`.`fifa_world_cup_2026_nodesc`.`players` AS p\nGROUP BY p.confederation\nORDER BY total_goals DESC;"
+  ],
+  "data": [
+    [
+      {
+        "total_goals": 144.0,
+        "total_match_appearances": 1269.0,
+        "confederation": "UEFA"
+      },
+      {
+        "total_goals": 53.0,
+        "total_match_appearances": 664.0,
+        "confederation": "CAF"
+      },
+      {
+        "total_goals": 41.0,
+        "total_match_appearances": 472.0,
+        "confederation": "CONMEBOL"
+      },
+      {
+        "total_goals": 29.0,
+        "total_match_appearances": 375.0,
+        "confederation": "CONCACAF"
+      },
+      {
+        "total_goals": 23.0,
+        "total_match_appearances": 460.0,
+        "confederation": "AFC"
+      },
+      {
+        "total_goals": 4.0,
+        "total_match_appearances": 48.0,
+        "confederation": "OFC"
+      }
+    ]
+  ],
+  "answer": [
+    "UEFA led all confederations with 144 goals across 1,269 player match appearances, followed by CAF (53 goals, 664 appearances) and CONMEBOL (41 goals, 472 appearances)."
+  ],
+  "errors": [],
+  "seconds": 12.4
+}

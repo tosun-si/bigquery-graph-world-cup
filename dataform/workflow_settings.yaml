@@ -1,0 +1,5 @@
+defaultProject: gb-poc-373711
+defaultLocation: europe-west1
+defaultDataset: fifa_world_cup_2026_dataform
+defaultAssertionDataset: fifa_world_cup_2026_dataform_assertions
+dataformCoreVersion: 3.2.1

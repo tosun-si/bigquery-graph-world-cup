@@ -1,0 +1,23 @@
+{
+  "arm": "graph",
+  "id": "q04",
+  "run": 3,
+  "question": "How many goals did players from English clubs score, and how many such players were there?",
+  "truth": "81 goals / 199 players",
+  "sql": [
+    "SELECT AGG(Player_total_goals) AS total_goals,\n       AGG(Player_player_count) AS player_count\nFROM GRAPH_EXPAND(\"gb-poc-373711.fifa_world_cup_2026_nodesc.world_cup_graph_measures\", start_node => \"Player\")\nWHERE LOWER(Player_club_country) = 'eng'"
+  ],
+  "data": [
+    [
+      {
+        "total_goals": 81.0,
+        "player_count": 199.0
+      }
+    ]
+  ],
+  "answer": [
+    "Players from English clubs (`ENG`) scored **81** goals across **199** players."
+  ],
+  "errors": [],
+  "seconds": 19.7
+}

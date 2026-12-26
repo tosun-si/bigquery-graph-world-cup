@@ -1,0 +1,18 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+.python-version
+
+# Dataform (credentials are also ignored by dataform/.gitignore)
+node_modules/
+.df-credentials.json
+
+# Eval scratch output (kept results are in eval/results/)
+eval/out/
+
+# Env / OS / IDE
+.envrc
+.DS_Store
+.idea/
+*.iml

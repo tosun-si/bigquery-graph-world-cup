@@ -1,0 +1,14 @@
+{
+  "arm": "graph",
+  "id": "m05",
+  "run": 2,
+  "question": "How many different national teams did the referee of the final officiate during the tournament?",
+  "truth": "Slavko Vincic: 8 teams",
+  "sql": [],
+  "data": [],
+  "answer": [
+    "I cannot answer this question because the `referee` property is not defined in the `gb-poc-373711.fifa_world_cup_2026.world_cup_graph_measures` graph schema (for example, on the `Match` node). Please update the graph definition to include referee information if you would like to analyze referee assignments."
+  ],
+  "errors": [],
+  "seconds": 4.9
+}

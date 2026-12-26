@@ -1,0 +1,37 @@
+{
+  "arm": "tables",
+  "id": "m04",
+  "run": 1,
+  "question": "Which players from Kylian Mbappé's club played against France in a match where Mbappé also played?",
+  "truth": "Brahim Díaz, Jude Bellingham",
+  "sql": [
+    "WITH mbappe AS\n  (SELECT p.player_name,\n          p.team,\n          p.club\n   FROM `gb-poc-373711.fifa_world_cup_2026.players` AS p\n   WHERE LOWER(p.player_search_name) = 'kylian mbappe' ),\n     mbappe_matches AS\n  (SELECT pm.match_id,\n          pm.match_date,\n          pm.stage,\n          m.club AS mbappe_club\n   FROM `gb-poc-373711.fifa_world_cup_2026.player_matches` AS pm\n   INNER JOIN mbappe AS m ON pm.player_name = m.player_name\n   AND pm.team = m.team)\nSELECT DISTINCT opp_pm.player_name,\n                opp_pm.team,\n                opp_p.club,\n                opp_pm.match_id,\n                opp_pm.match_date,\n                opp_pm.stage,\n                opp_pm.minutes_played\nFROM `gb-poc-373711.fifa_world_cup_2026.player_matches` AS opp_pm\nINNER JOIN mbappe_matches AS mm ON opp_pm.match_id = mm.match_id\nINNER JOIN `gb-poc-373711.fifa_world_cup_2026.players` AS opp_p ON opp_pm.player_name = opp_p.player_name\nAND opp_pm.team = opp_p.team\nWHERE LOWER(opp_pm.opponent) = 'france'\n  AND opp_p.club = mm.mbappe_club\nORDER BY opp_pm.match_date,\n         opp_pm.player_name"
+  ],
+  "data": [
+    [
+      {
+        "player_name": "Brahim Díaz",
+        "team": "Morocco",
+        "club": "Real Madrid C. F.",
+        "match_id": 97.0,
+        "match_date": "2026-07-09",
+        "minutes_played": 74.0,
+        "stage": "Quarter-final"
+      },
+      {
+        "player_name": "Jude Bellingham",
+        "team": "England",
+        "club": "Real Madrid C. F.",
+        "match_id": 103.0,
+        "match_date": "2026-07-18",
+        "minutes_played": 11.0,
+        "stage": "Third place"
+      }
+    ]
+  ],
+  "answer": [
+    "Two players from Kylian Mbappé's club (**Real Madrid C. F.**) played against France in a match where Mbappé also played: **Brahim Díaz** (Morocco, Quarter-final on 2026-07-09) and **Jude Bellingham** (England, Third place match on 2026-07-18)."
+  ],
+  "errors": [],
+  "seconds": 10.7
+}

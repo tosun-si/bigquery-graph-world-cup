@@ -1,0 +1,30 @@
+version: 0.2.0.dev0/google
+depend_on_dependency_assertions: true
+
+semantic_model:
+  - name: "player_network"
+    description: "2026 World Cup players linked by club and by shared matches"
+
+    entities:
+      - name: "Player"
+        source: { ref: "player_nodes" }
+        primary_key: ["player_name", "team"]
+        description: "A squad player of the 2026 World Cup"
+
+      # graph.yaml relationships are N:1 foreign keys from an entity table:
+      # a player-to-player edge table must become a link entity with two relationships.
+      - name: "ClubLink"
+        source: { ref: "club_links" }
+        primary_key: ["src_name", "src_team", "dst_name", "dst_team"]
+        description: "Two players from the same club"
+
+      - name: "PitchLink"
+        source: { ref: "pitch_links" }
+        primary_key: ["src_name", "src_team", "dst_name", "dst_team"]
+        description: "Two players who played the same match"
+
+    relationships:
+      - { name: "ClubLinkSrc",  from: "ClubLink",  to: "Player", from_columns: ["src_name", "src_team"], to_columns: ["player_name", "team"] }
+      - { name: "ClubLinkDst",  from: "ClubLink",  to: "Player", from_columns: ["dst_name", "dst_team"], to_columns: ["player_name", "team"] }
+      - { name: "PitchLinkSrc", from: "PitchLink", to: "Player", from_columns: ["src_name", "src_team"], to_columns: ["player_name", "team"] }
+      - { name: "PitchLinkDst", from: "PitchLink", to: "Player", from_columns: ["dst_name", "dst_team"], to_columns: ["player_name", "team"] }

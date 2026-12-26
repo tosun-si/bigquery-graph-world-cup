@@ -1,0 +1,31 @@
+{
+  "arm": "tables",
+  "id": "q12",
+  "run": 2,
+  "question": "Which 3 clubs had the most goals scored by their players at the tournament?",
+  "truth": "Real Madrid 22, PSG 16, Arsenal 13",
+  "sql": [
+    "SELECT p.club,\n       SUM(p.goals) AS total_goals\nFROM `gb-poc-373711.fifa_world_cup_2026_nodesc.players` AS p\nWHERE p.club IS NOT NULL\nGROUP BY p.club\nORDER BY total_goals DESC\nLIMIT 3"
+  ],
+  "data": [
+    [
+      {
+        "club": "Real Madrid C. F.",
+        "total_goals": 22.0
+      },
+      {
+        "club": "Paris Saint-Germain",
+        "total_goals": 16.0
+      },
+      {
+        "club": "Arsenal FC",
+        "total_goals": 13.0
+      }
+    ]
+  ],
+  "answer": [
+    "The 3 clubs with the most goals scored by their players at the tournament were **Real Madrid C. F.** (22 goals), **Paris Saint-Germain** (16 goals), and **Arsenal FC** (13 goals)."
+  ],
+  "errors": [],
+  "seconds": 7.4
+}

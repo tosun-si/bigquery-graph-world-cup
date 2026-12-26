@@ -1,0 +1,43 @@
+{
+  "arm": "graph",
+  "id": "q08",
+  "run": 1,
+  "question": "How many goals did players score per confederation?",
+  "truth": "UEFA 144, CAF 53, CONMEBOL 41, CONCACAF 29, AFC 23, OFC 4",
+  "sql": [
+    "SELECT Team_confederation AS confederation,\n       AGG(Player_total_goals) AS total_goals\nFROM GRAPH_EXPAND(\"gb-poc-373711.fifa_world_cup_2026_nodesc.world_cup_graph_measures\", start_node => \"Player\")\nGROUP BY Team_confederation\nORDER BY total_goals DESC"
+  ],
+  "data": [
+    [
+      {
+        "total_goals": 144.0,
+        "confederation": "UEFA"
+      },
+      {
+        "total_goals": 53.0,
+        "confederation": "CAF"
+      },
+      {
+        "total_goals": 41.0,
+        "confederation": "CONMEBOL"
+      },
+      {
+        "total_goals": 29.0,
+        "confederation": "CONCACAF"
+      },
+      {
+        "total_goals": 23.0,
+        "confederation": "AFC"
+      },
+      {
+        "total_goals": 4.0,
+        "confederation": "OFC"
+      }
+    ]
+  ],
+  "answer": [
+    "Players from **UEFA** scored the most goals (144), followed by **CAF** (53), **CONMEBOL** (41), **CONCACAF** (29), **AFC** (23), and **OFC** (4)."
+  ],
+  "errors": [],
+  "seconds": 8.2
+}

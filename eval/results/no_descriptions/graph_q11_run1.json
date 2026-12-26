@@ -1,0 +1,44 @@
+{
+  "arm": "graph",
+  "id": "q11",
+  "run": 1,
+  "question": "Who was the top scorer of the tournament?",
+  "truth": "Kylian Mbappé 10",
+  "sql": [
+    "SELECT Player_player_name,\n       Player_team,\n       AGG(Player_total_goals) AS total_goals\nFROM GRAPH_EXPAND(\"gb-poc-373711.fifa_world_cup_2026_nodesc.world_cup_graph_measures\", start_node => \"Player\")\nGROUP BY Player_player_name,\n         Player_team\nORDER BY total_goals DESC\nLIMIT 5"
+  ],
+  "data": [
+    [
+      {
+        "Player_team": "France",
+        "total_goals": 10.0,
+        "Player_player_name": "Kylian Mbappé"
+      },
+      {
+        "Player_team": "Argentina",
+        "total_goals": 8.0,
+        "Player_player_name": "Lionel Messi"
+      },
+      {
+        "Player_team": "Norway",
+        "total_goals": 7.0,
+        "Player_player_name": "Erling Haaland"
+      },
+      {
+        "Player_team": "England",
+        "total_goals": 7.0,
+        "Player_player_name": "Jude Bellingham"
+      },
+      {
+        "Player_team": "England",
+        "total_goals": 6.0,
+        "Player_player_name": "Harry Kane"
+      }
+    ]
+  ],
+  "answer": [
+    "**Kylian Mbappé** (France) was the top scorer of the tournament with **10 goals**, followed by Lionel Messi (Argentina) with 8 goals."
+  ],
+  "errors": [],
+  "seconds": 12.7
+}

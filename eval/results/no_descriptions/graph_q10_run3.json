@@ -1,0 +1,23 @@
+{
+  "arm": "graph",
+  "id": "q10",
+  "run": 3,
+  "question": "For players under 23, how many goals did they score and how many matches did they start in total?",
+  "truth": "38 goals / 231 starts",
+  "sql": [
+    "SELECT AGG(Appearance_appearance_goals) AS total_goals,\n       COUNTIF(Appearance_started = TRUE) AS total_matches_started\nFROM GRAPH_EXPAND(\"gb-poc-373711.fifa_world_cup_2026_nodesc.world_cup_graph_measures\", start_node => \"Appearance\")\nWHERE Player_age_at_tournament < 23"
+  ],
+  "data": [
+    [
+      {
+        "total_goals": 38.0,
+        "total_matches_started": 231.0
+      }
+    ]
+  ],
+  "answer": [
+    "Players under 23 scored **38** goals and started **231** matches in total."
+  ],
+  "errors": [],
+  "seconds": 7.2
+}

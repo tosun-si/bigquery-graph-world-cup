@@ -1,0 +1,34 @@
+{
+  "arm": "tables",
+  "id": "m02",
+  "run": 1,
+  "question": "Which clubs had players on both sides of the final, playing in that match?",
+  "truth": "Atlético de Madrid, Chelsea, Tottenham",
+  "sql": [
+    "SELECT p.club,\n       COUNT(DISTINCT pm.team) AS teams_represented,\n       STRING_AGG(CONCAT(pm.player_name, ' (', pm.team, ')'), ', '\n                  ORDER BY pm.team, pm.player_name) AS players_in_final\nFROM `gb-poc-373711.fifa_world_cup_2026.player_matches` AS pm\nINNER JOIN `gb-poc-373711.fifa_world_cup_2026.players` AS p ON pm.player_name = p.player_name\nAND pm.team = p.team\nWHERE LOWER(pm.stage) = 'final'\n  AND pm.minutes_played > 0\n  AND p.club IS NOT NULL\nGROUP BY p.club\nHAVING COUNT(DISTINCT pm.team) = 2\nORDER BY p.club"
+  ],
+  "data": [
+    [
+      {
+        "club": "Atlético De Madrid",
+        "teams_represented": 2.0,
+        "players_in_final": "Giuliano Simeone (Argentina), Julián Alvarez (Argentina), Nahuel Molina (Argentina), Nicolás González (Argentina), Álex Baena (Spain)"
+      },
+      {
+        "teams_represented": 2.0,
+        "club": "Chelsea FC",
+        "players_in_final": "Enzo Fernández (Argentina), Marc Cucurella (Spain)"
+      },
+      {
+        "club": "Tottenham Hotspur FC",
+        "teams_represented": 2.0,
+        "players_in_final": "Cristian Romero (Argentina), Pedro Porro (Spain)"
+      }
+    ]
+  ],
+  "answer": [
+    "Three clubs had players on both sides (Argentina and Spain) playing in the 2026 FIFA World Cup final: **Atlético De Madrid**, **Chelsea FC**, and **Tottenham Hotspur FC**."
+  ],
+  "errors": [],
+  "seconds": 8.8
+}

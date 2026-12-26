@@ -1,0 +1,22 @@
+{
+  "arm": "tables",
+  "id": "q01",
+  "run": 1,
+  "question": "How many goals did France players score in the tournament?",
+  "truth": "20",
+  "sql": [
+    "SELECT SUM(p.goals) AS total_goals\nFROM `gb-poc-373711`.`fifa_world_cup_2026`.`players` AS p\nWHERE LOWER(p.team) = 'france'"
+  ],
+  "data": [
+    [
+      {
+        "total_goals": 20.0
+      }
+    ]
+  ],
+  "answer": [
+    "France players scored a total of **20** goals in the tournament (excluding own goals and penalty shoot-outs)."
+  ],
+  "errors": [],
+  "seconds": 9.5
+}

@@ -1,0 +1,11 @@
+config {
+  type: "table",
+  description: "One row per unordered pair of players who played the same match.",
+  assertions: { uniqueKey: ["src_name", "src_team", "dst_name", "dst_team"] }
+}
+SELECT a.player_name AS src_name, a.team AS src_team, b.player_name AS dst_name, b.team AS dst_team,
+       COUNT(*) AS matches_together
+FROM ${ref("player_matches")} a
+JOIN ${ref("player_matches")} b
+  ON a.match_id = b.match_id AND CONCAT(a.player_name, '|', a.team) < CONCAT(b.player_name, '|', b.team)
+GROUP BY 1, 2, 3, 4

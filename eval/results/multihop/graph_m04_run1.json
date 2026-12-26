@@ -1,0 +1,39 @@
+{
+  "arm": "graph",
+  "id": "m04",
+  "run": 1,
+  "question": "Which players from Kylian Mbappé's club played against France in a match where Mbappé also played?",
+  "truth": "Brahim Díaz, Jude Bellingham",
+  "sql": [
+    "GRAPH `gb-poc-373711.fifa_world_cup_2026.world_cup_graph_measures`\nMATCH\n  (mbappe:Player)<-[:OF_PLAYER]-(mbappe_app:Appearance)-[:IN_MATCH]->(m:Match),\n  (other:Player)<-[:OF_PLAYER]-(other_app:Appearance)-[:IN_MATCH]->(m)\nFILTER\n  LOWER(mbappe.player_name) LIKE '%mbapp%'\n  AND LOWER(other.club) = LOWER(mbappe.club)\n  AND LOWER(other.team) != 'france'\nRETURN DISTINCT\n  other.player_name AS player_name,\n  other.team AS team,\n  other.club AS club,\n  m.match_id AS match_id,\n  m.match_date AS match_date,\n  m.stage AS stage,\n  m.home_team AS home_team,\n  m.away_team AS away_team\nORDER BY m.match_date, other.player_name"
+  ],
+  "data": [
+    [
+      {
+        "player_name": "Brahim Díaz",
+        "team": "Morocco",
+        "away_team": "Morocco",
+        "match_id": 97.0,
+        "home_team": "France",
+        "club": "Real Madrid C. F.",
+        "match_date": "2026-07-09",
+        "stage": "Quarter-final"
+      },
+      {
+        "player_name": "Jude Bellingham",
+        "team": "England",
+        "away_team": "England",
+        "match_id": 103.0,
+        "home_team": "France",
+        "club": "Real Madrid C. F.",
+        "match_date": "2026-07-18",
+        "stage": "Third place"
+      }
+    ]
+  ],
+  "answer": [
+    "Two players from Kylian Mbappé's club (**Real Madrid C. F.**) played against France in a match where Mbappé also played:\n\n* **Brahim Díaz** (Morocco) in the Quarter-final on July 9, 2026\n* **Jude Bellingham** (England) in the Third place match on July 18, 2026"
+  ],
+  "errors": [],
+  "seconds": 14.6
+}
